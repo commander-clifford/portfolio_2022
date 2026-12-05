@@ -12,7 +12,13 @@ const art = {
     <><div className="art-calendar"><strong>CALENDAR</strong><div>{Array.from({length:15},(_,i)=><i key={i}/>)}</div></div><div className="art-connector">→</div><div className="art-phone"><div className="art-phone__card"><small>TODAY</small><b>Food truck</b><i/><i/><span>Location</span></div></div></>
   )},
 };
-export default function CaseArt({work,image}) {
+export const maxReferenceUrl='https://press.wbd.com/na/media-release/hbo-max/new-max-navigation-menu-launches-today';
+export function MaxArtwork({decorative=false,linkSource=true}) {
+ return <figure className="max-artwork"><div className="max-artwork__frame"><div className="max-artwork__back" aria-hidden="true"/><img src={process.env.PUBLIC_URL+'/portfolio-media/max-public-context.jpg'} alt={decorative?'':'Public Max television interface showing The Pitt and left navigation'}/></div><figcaption>WBD Pressroom · public product imagery, Jan. 2025; platform context, not my implementation. {linkSource?<a href={maxReferenceUrl} target="_blank" rel="noreferrer">Source</a>:null}</figcaption></figure>;
+}
+export default function CaseArt({work,image,showSource=false}) {
+ if(work.slug==='wbd-max')return <MaxArtwork linkSource={showSource}/>;
+
  if(work.slug==='write-click')return <figure className="case-art case-art--report"><img src={process.env.PUBLIC_URL + "/portfolio-media/write-click-report.png"} alt="Write Click report screenshot showing page metadata and image alt-text review on a NASA public webpage"/><figcaption>Actual Write Click report · public sample page</figcaption></figure>;
  if(image)return <figure className="case-art case-art--cms"><img src={image} alt=""/><figcaption>Project image</figcaption></figure>;
  const content=art[work.slug];

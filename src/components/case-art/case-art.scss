@@ -13,3 +13,9 @@
 
 .case-art--archive{background:#8e1024;color:white}.archive-graphic{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(1rem,3.5vw,4rem);gap:.7rem;background:linear-gradient(135deg,#3c101c 0%,#a71a2c 55%,#50101e 100%);border:1rem solid #8a1528}
 .archive-graphic span,.archive-graphic small{font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase}.archive-graphic strong{font:800 clamp(2.2rem,4.6vw,4.6rem)/.98 Arial,sans-serif;letter-spacing:-.055em}.archive-graphic i{height:2px;background:#f9b9c8;width:45%}
+.max-artwork{margin:0;color:white;position:relative;isolation:isolate;min-width:0}
+.max-artwork__frame{position:relative;padding:1.1rem .6rem .5rem;isolation:isolate}
+.max-artwork__frame img{position:relative;display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#151412;border:2px solid #aca39a;box-shadow:0 6px 17px #0008;z-index:1}
+.max-artwork__back{position:absolute;inset:1rem 1.8rem .4rem .2rem;transform:rotate(-4deg);background:#25283b;border:1px solid #938b9a;box-shadow:0 8px 12px #0004;z-index:0}
+.max-artwork figcaption{position:relative;padding:.7rem .5rem .4rem;color:#e9dfd1;font:500 1rem/1.4 monospace;background:#171614}
+.max-artwork figcaption a,.max-artwork figcaption a:visited{color:#ffcebd;text-decoration:underline}

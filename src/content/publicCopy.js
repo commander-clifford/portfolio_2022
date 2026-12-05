@@ -28,6 +28,20 @@ export const contactCopy = {
 
 export const featuredWork = [
   {
+    slug:'wbd-max',
+    title:'WBD / Max',
+    subtitle:'Design engineering for streaming growth.',
+    summary:'My Full Stack Design work at Warner Bros. Discovery covered digital growth marketing, reusable front-end components, CMS workflows and web accessibility. I helped turn stakeholder and design requirements into implementation details that could be shared across a team.',
+    role:'Full Stack Design · Warner Bros. Discovery. My documented role included JavaScript component customization, accessibility guidance, developer mentorship and CMS interface refinement.',
+    label:'Professional design engineering',
+    sections:[
+      {heading:'The opportunity',body:'Digital marketing surfaces must communicate complex product and brand experiences with clarity. Reusable components, careful implementation and consistent interaction patterns help make design intent practical across an evolving set of pages.'},
+      {heading:'My contribution',body:'I customized existing JavaScript components for SEO and stakeholder requirements, guided teams on applying WCAG accessibility guidelines, mentored developers and shared front-end practices, and supported CMS content entry and interface refinements.'},
+      {heading:'Design to code',body:'I approach component work by separating content, behavior, presentation and reusable design decisions, then checking how the implementation behaves with real requirements. The independent Media Card lab on this portfolio demonstrates that approach; it is not a reconstruction of an internal WBD component.'},
+    ],
+  },
+
+  {
     slug: 'uber-eats-pics',
     title: 'Uber Eats image tool',
     subtitle: 'One photo. Multiple branded formats.',
@@ -143,7 +157,7 @@ const archive = [
   ['vtc-remote','VTC Remote','Physical computing','A video-conference control-pad project.','https://github.com/commander-clifford/vtc-remote','Physical computing'],
   ['para-kees','Para-kees','Physical computing','An Arduino macro-pad experiment.','https://github.com/commander-clifford/para-kees','Physical computing'],
   ['portfolio-evolution','Portfolio evolution','Independent web project','A continuing portfolio project exploring motion, visual systems and reusable front-end components.','https://github.com/commander-clifford/portfolio_2022','Interaction studies'],
-].map(([slug,title,label,summary,externalUrl,category])=>({slug,title,label,summary,externalUrl,category,subtitle:label,role:'Selected project archive. Further case-study details and credits can be developed from the original artifacts.',externalLabel:'Explore original project',sections:[{heading:'Project overview',body:summary}]}));
+].map(([slug,title,label,summary,externalUrl,category])=>({slug,title,label,summary,externalUrl,category,subtitle:label,role:slug==='netflix-bundles'?'Design Prototyper at Netflix. My Netflix research prototyping included collaborations with Derek Collins; the specific division of responsibilities on this artifact is not asserted here.':'Selected project archive. Further case-study details and credits can be developed from the original artifacts.',externalLabel:'Explore original project',sections:[{heading:'Project overview',body:summary},...(slug==='netflix-bundles'?[{heading:'Collaboration',body:'My Netflix prototyping work involved collaboration with Derek Collins. Across those engagements I built and explored high-fidelity TV, web and mobile experiences, with particular attention to interaction and research.'}]:[])]}));
 
 export const highlightedWork = [...featuredWork, ...independentWork];
 export const allWork = [...highlightedWork.map(work=>({...work,category:independentWork.includes(work)?'Independent products':'Featured professional work'})),...archive];

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { contactCopy, highlightedWork, homeCopy, publicProfileLinks } from '../../content/publicCopy';
-import CaseArt from '../../components/case-art/CaseArt';
+import CaseArt, {MaxArtwork} from '../../components/case-art/CaseArt';
+import MediaCardLab from '../../components/media-card-lab/MediaCardLab';
 import './home.scss';
 
 const roles = [
@@ -40,23 +41,17 @@ export function WorkGrid({ projectsData=[], workItems=highlightedWork }) {
 
 const Home = ({ projectsData=[] }) => (
   <article className="home portfolio-home" data-transition-ready="true">
-    <section className="home-hero container" aria-labelledby="hero-title">
-      <div className="home-hero__copy">
-        <p className="eyebrow home-hero__eyebrow"><span/> {homeCopy.eyebrow} · Front-end Engineer</p>
-        <h1 id="hero-title">I make<br/>design <em>work.</em></h1>
-        <p className="home-hero__intro">{homeCopy.introduction}</p>
-        <div className="home-hero__actions">
-          <a className="button button--light" href="#selected-work">Explore my work <span aria-hidden="true">↓</span></a>
-          <Link className="button button--outline" to="/resume">View résumé <span aria-hidden="true">↗</span></Link>
-        </div>
-        <p className="home-hero__location">Culver City, California · Open to remote design and engineering opportunities</p>
+    <section className="editorial-spread container" aria-label="Clifford Nelson portfolio introduction">
+      <div className="editorial-masthead">
+        <h1 className="editorial-name" aria-label="Clifford Nelson"><svg viewBox="0 0 520 244" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><text x="0" y="117" textLength="510" lengthAdjust="spacingAndGlyphs" className="editorial-name__first">CLIFFORD</text><text x="0" y="239" textLength="510" lengthAdjust="spacingAndGlyphs" className="editorial-name__last">NELSON</text></svg></h1>
+        <div className="editorial-statement"><div className="editorial-labels"><span>DESIGN SYSTEMS<br/>PROTOTYPING<br/>UX ENGINEERING</span><span>CULVER CITY, CA<br/>OPEN TO REMOTE</span></div><h2 id="hero-title">Design<br/>that <em>works.</em></h2><p>{homeCopy.introduction}</p><div className="editorial-intro-actions"><a className="editorial-action" href="#selected-work">Explore my work</a><Link className="editorial-action editorial-action--text" to="/resume">View résumé</Link></div></div>
       </div>
-      <div className="hero-graphic" aria-hidden="true">
-        <div className="hero-graphic__grid"/><div className="hero-graphic__orb hero-graphic__orb--a"/><div className="hero-graphic__orb hero-graphic__orb--b"/>
-        <div className="hero-graphic__word">DESIGN<span>+</span> CODE</div>
-        <div className="hero-graphic__frame"><span>IDEA</span><i/><span>INTERACTION</span><i/><span>PRODUCT</span></div>
-        <div className="hero-graphic__signature">C / N<span>DESIGN ENGINEERING</span></div>
+      <div className="editorial-workspread">
+        <div className="editorial-feature"><div className="editorial-feature__visual"><aside className="editorial-feature__flag">FEATURED<br/>PROJECT<span/></aside><MaxArtwork/></div><div className="editorial-feature__list" aria-label="Featured project chapters">
+        {[['01','WBD / Max','Design engineering for streaming growth.','wbd-max'],['02','Netflix','Prototyping for what’s next.','netflix-bundles'],['03','Intuit','UX engineering in practice.','intuit-turbotax']].map(([no,brand,title,slug])=><Link key={no} to={'/work/'+slug} className="editorial-feature__row" aria-label={'Explore '+brand}><small>{no}</small><strong>{brand}</strong><span>{title}</span><b aria-hidden="true">↗</b></Link>)}</div></div>
+        <div className="editorial-study"><MediaCardLab compact/><div className="editorial-role"><div><p className="editorial-kicker">Role</p><h3>Design<br/>Technologist</h3></div><div><p className="editorial-kicker">Contribution</p><ul>{['Design systems & reusable components','High-fidelity interaction design','Design-to-code implementation','Cross-functional product collaboration','Accessible, responsive interfaces'].map(item=><li key={item}>{item}</li>)}</ul></div></div></div>
       </div>
+      <Link className="editorial-next" to="/work/wbd-max"><span>NEXT PROJECT</span><strong>WBD / Max <em>— Design engineering</em></strong><span>View case study <b aria-hidden="true">↗</b></span></Link>
     </section>
     <section className="career-strip container" aria-labelledby="career-title">
       <p className="eyebrow" id="career-title">Experience across teams and disciplines</p>

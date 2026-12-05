@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { allWork } from '../../content/publicCopy';
 import './work-case-study.scss';
 import CaseArt from '../../components/case-art/CaseArt';
+import MediaCardLab from '../../components/media-card-lab/MediaCardLab';
 
 const WorkCaseStudy = ({ match, projectsData = [] }) => {
   const work = allWork.find(item => item.slug === match.params.slug);
@@ -21,14 +22,16 @@ const WorkCaseStudy = ({ match, projectsData = [] }) => {
   const project = projectsData.find(item => item.fields?.slug === work.slug);
   const image = project?.fields?.heroImage?.fields?.file?.url;
 
+  const next=allWork[(workIndex+1)%allWork.length];
+  const previous=allWork[(workIndex-1+allWork.length)%allWork.length];
   return (
-    <article className="work-case" data-transition-ready="true">
-      <header className="work-case__header container">
+    <article className={"work-case"+(work.slug==="wbd-max"?" work-case--max":"")} data-transition-ready="true">
+      <header className="work-case__header container"><p className="editorial-kicker">CN / Work / {String(workIndex+1).padStart(2,"0")} / {work.title}</p>
         <p className="eyebrow">{work.label}</p>
         <h1>{work.title}</h1>
         {work.subtitle ? <p className="work-case__subtitle">{work.subtitle}</p> : null}
         <p className="work-case__summary">{work.summary}</p>
-        <div className="work-case__image"><CaseArt work={work} image={image}/></div>
+        <div className="work-case__image"><CaseArt work={work} image={image} showSource/></div>
       </header>
 
       <div className="work-case__layout container">
@@ -48,23 +51,15 @@ const WorkCaseStudy = ({ match, projectsData = [] }) => {
         </div>
       </div>
 
+      {work.slug==='wbd-max'?<div className="container work-case__component-lab"><MediaCardLab/></div>:null}
       <nav className="work-case__back container" aria-label="Selected work navigation">
         <div className="work-case__previous-next">
-          {workIndex > 0 ? (
-            <Link className="button button--quiet" to={`/work/${allWork[workIndex - 1].slug}`} aria-label={`Previous project: ${allWork[workIndex - 1].title}`}>
-              ← {allWork[workIndex - 1].title}
-            </Link>
-          ) : <span />}
-          {workIndex < allWork.length - 1 ? (
-            <Link className="button button--dark next-project-action" to={`/work/${allWork[workIndex + 1].slug}`} aria-label={`Next project: ${allWork[workIndex + 1].title}`}>
-              Next project: {allWork[workIndex + 1].title} →
-            </Link>
-          ) : null}
+          <Link className="button button--quiet" to={`/work/${previous.slug}`} aria-label={`Previous project: ${previous.title}`}>← {previous.title}</Link>
+          <Link className="button button--quiet" to="/projects">← All projects</Link>
         </div>
-        <Link className="button button--quiet" to="/projects">← All projects</Link>
+        <Link className="editorial-next next-project-action" to={`/work/${next.slug}`} aria-label={`Next project: ${next.title}`}><span>NEXT PROJECT</span><strong>{next.title}<em> — {next.subtitle}</em></strong><span>View case study <b aria-hidden="true">↗</b></span></Link>
       </nav>
     </article>
   );
 };
-
 export default WorkCaseStudy;

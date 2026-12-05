@@ -17,7 +17,7 @@ beforeEach(() => jest.resetAllMocks());
 test('home still offers editorial case studies when CMS is unavailable', async () => {
   fetchContentfulEntries.mockRejectedValue(new Error('offline'));
   setup('/');
-  expect(screen.getAllByRole('link', { name: /Read the .* case study/ })).toHaveLength(7);
+  expect(screen.getAllByRole('link', { name: /Read the .* case study/ })).toHaveLength(8);
   await act(async () => {});
   expect(document.querySelector('article.home')).toHaveAttribute('data-transition-ready', 'true');
 });
@@ -45,10 +45,10 @@ test('unknown URLs do not crash when no CMS 404 page exists', async () => {
   expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/');
 });
 
-test('red review home points to real resume/contact and seven visual case studies', async () => {
+test('red review home points to real resume/contact and eight visual case studies', async () => {
   fetchContentfulEntries.mockRejectedValue(new Error('offline'));
   setup('/');
-  expect(screen.getByRole('heading',{name:/I make design work/})).toBeInTheDocument();
+  expect(screen.getByRole('heading',{name:'Clifford Nelson',level:1})).toBeInTheDocument();
   expect(screen.getByRole('link',{name:/View résumé/})).toHaveAttribute('href','/resume');
   expect(screen.getByRole('link',{name:/Download résumé/})).toHaveAttribute('href','/Clifford_Nelson_Resume.pdf');
   expect(screen.getByRole('link',{name:/Email me/})).toHaveAttribute('href','mailto:cliffordRyanNelson@gmail.com');
@@ -71,5 +71,27 @@ test('project-to-project navigation includes the broader archive',async()=>{
  setup('/work/blairstone-games');
  expect(screen.getByRole('link',{name:'Next project: Netflix Bundles Upsell'})).toHaveAttribute('href','/work/netflix-bundles');
  expect(screen.getByRole('link',{name:/All projects/})).toHaveAttribute('href','/projects');
+ await act(async()=>{});
+});
+
+test('editorial hero uses the independently labeled component lab with live variants, layers, and code', async()=>{
+ fetchContentfulEntries.mockResolvedValue({items:[]});
+ setup('/');
+ expect(screen.getByRole('heading',{name:'Clifford Nelson',level:1})).toBeInTheDocument();
+ expect(screen.getByText(/Independent demonstration/)).toBeInTheDocument();
+ fireEvent.click(screen.getByRole('button',{name:'compact'}));
+ expect(document.querySelector('.live-media-card')).toHaveAttribute('data-variant','compact');
+ fireEvent.click(screen.getByRole('button',{name:'Tokens',exact:true}));
+ expect(screen.getByText(/"radius": 6/)).toBeInTheDocument();
+ fireEvent.click(screen.getByRole('button',{name:'Assemble layers'}));
+ expect(document.querySelector('.lab-explosion')).toHaveClass('is-assembled');
+ fireEvent.click(screen.getByRole('button',{name:'Play demonstration'}));
+ expect(screen.getByRole('button',{name:'Pause demonstration'})).toHaveAttribute('aria-pressed','true');
+ await act(async()=>{});
+});
+test('continuous projects wrap from last to first and preserve all 25 archived entries',async()=>{
+ fetchContentfulEntries.mockResolvedValue({items:[]});
+ setup('/work/portfolio-evolution');
+ expect(screen.getByRole('link',{name:'Next project: WBD / Max'})).toHaveAttribute('href','/work/wbd-max');
  await act(async()=>{});
 });

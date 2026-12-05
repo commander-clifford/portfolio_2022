@@ -130,3 +130,6 @@ blockquote {
 html,body{background:#f5f1eb;color:#211b1c}
 main.main{margin-top:10.8rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+html,body{background:#f3ead7;color:#151412}
+main.main{margin-top:9.2rem}
+:where(a,button,input):focus-visible{outline:3px solid #a92216;outline-offset:4px}

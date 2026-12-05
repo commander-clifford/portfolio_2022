@@ -62,7 +62,7 @@ const App = ({ history, location }) => {
         const previousIndex = order.indexOf(previousProject[1]);
         const nextIndex = order.indexOf(nextProject[1]);
         if (previousIndex >= 0 && nextIndex >= 0 && nextIndex !== previousIndex) {
-          routeDirection.current = nextIndex < previousIndex ? 'backward' : 'forward';
+          routeDirection.current = stack.lastPathname.startsWith('/work/') && previousIndex===order.length-1 && nextIndex===0?'forward':stack.lastPathname.startsWith('/work/') && previousIndex===0 && nextIndex===order.length-1?'backward':nextIndex < previousIndex ? 'backward' : 'forward';
         }
       }
       stack.keys.splice(stack.index + 1);

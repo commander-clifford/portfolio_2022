@@ -80,3 +80,14 @@ test('exiting a route cancels its pending data-ready observer', async () => {
   expect(outgoingDone).toHaveBeenCalledTimes(1);
   expect(node.getAttribute('style')).toBe(exitedStyle);
 });
+
+test('reduced motion skips route transitions and leaves the route visible',()=>{
+ const old=window.matchMedia;
+ window.matchMedia=jest.fn(()=>({matches:true}));
+ const style=node.getAttribute('style');
+ try{
+   enter(node,'forward',true);exit(node,'forward');
+   expect(node.getAttribute('style')).toBe(style);
+   const done=jest.fn();addTransitionEndListener(node,done);expect(done).toHaveBeenCalledTimes(1);
+ }finally{window.matchMedia=old}
+});
