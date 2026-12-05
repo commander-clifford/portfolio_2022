@@ -1,3 +1,40 @@
+# Clifford Nelson portfolio
+
+The existing React portfolio, including the editorial case studies and animated route transitions.
+
+## Local setup
+
+Use Node.js 22 or 24 and npm. Run `npm install`, then `npm start`.
+
+The home, About, editorial case studies and December 2026 vetted resume (including a local PDF) work without Contentful. Legacy project pages and CMS imagery still need read-only Content Delivery API configuration:
+
+1. Copy `.env.example` to `.env.local`.
+2. Set `REACT_APP_CONTENTFUL_SPACE_ID` and `REACT_APP_CONTENTFUL_DELIVERY_TOKEN` to the existing space and **read-only delivery** token.
+3. Restart the development server after changing environment variables.
+
+These values are bundled into the browser application. Never supply a management token, preview token, or other private credential. Do not commit `.env.local`.
+
+If you previously used the ignored `src/services/config.js`, move its existing `space` and `accessToken` values into `.env.local`. Deployment builds must set these two environment variables before building to retain live CMS content. No Contentful data changes are required.
+
+## Verification
+
+- `CI=true npm test -- --watchAll=false --runInBand`
+- `npm run build`
+- `npm start` for desktop/mobile checks
+
+Before publishing, verify the configured CMS resume and legacy projects, direct links, rapid navigation/Back/Forward, and the mobile menu across the 768px breakpoint. Also review case-study copy and resume dates with the owner.
+
+## Release lanes
+
+- Feature work merges into `mad` for preview and owner review.
+- GitHub Pages is the **review lane** at https://commander-clifford.github.io/portfolio_2022/. `npm run preview:pages` makes a subpath-aware, noindex build with direct route entry pages and no CNAME. `npm run publish:preview` is restricted to the MAD branch and updates only the existing `gh-pages` publishing branch.
+- `main` remains the production source; production is manually deployed to clifford.codes after owner approval. Build from the approved main commit with the normal production build command, never run the MAD publishing command.
+- Pages currently uses its existing branch-source publishing configuration; no repository setting or production DNS change is needed. Automated GitHub Actions deployments remain a separately reviewed future change.
+
+The current preview contains publicly reviewable career copy, latest PDF, existing public artifacts and a grouped public-safe archive. Internal case materials, private links and application drafts remain excluded.
+
+---
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
@@ -68,3 +105,5 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+Private review deployment: after a successful build, run `node scripts/prepare-review-routes.mjs` for direct navigation to the selected SPA routes. Review artifacts remain private; public clifford.codes is not replaced.

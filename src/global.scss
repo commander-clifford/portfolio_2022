@@ -125,3 +125,8 @@ blockquote {
 }
 
 
+
+/* Owner-private red editorial review surface. */
+html,body{background:#f5f1eb;color:#211b1c}
+main.main{margin-top:10.8rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

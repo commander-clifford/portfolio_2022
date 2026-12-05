@@ -1,13 +1,19 @@
 import { createClient } from 'contentful';
-import { CONFIG } from './config.js';
+let client;
 
-const client = createClient({
-  space: CONFIG.space, // This is the space ID. A space is like a project folder in Contentful terms
-  accessToken: CONFIG.accessToken // This is the access token for this space. Normally you get both ID and the token in the Contentful web app
-});
+const getClient = () => {
+  if (client) return client;
+  const space = process.env.REACT_APP_CONTENTFUL_SPACE_ID;
+  const accessToken = process.env.REACT_APP_CONTENTFUL_DELIVERY_TOKEN;
+  if (!space || !accessToken) {
+    throw new Error('Contentful is not configured. See the local setup instructions in README.md.');
+  }
+  client = createClient({ space, accessToken, timeout: 10000, retryOnError: false });
+  return client;
+};
 
-export function fetchContentfulEntries(content_type, order_by, limit) {
-  const entries = client.getEntries({
+export async function fetchContentfulEntries(content_type, order_by, limit) {
+  const entries = getClient().getEntries({
     content_type: content_type,
     order: order_by,
     limit: limit ? limit : 99,
@@ -16,7 +22,7 @@ export function fetchContentfulEntries(content_type, order_by, limit) {
   return entries;
 }
 
-export function fetchContentfulAsset(id) {
-  const asset = client.getAsset(id);
+export async function fetchContentfulAsset(id) {
+  const asset = getClient().getAsset(id);
   return asset;
 }

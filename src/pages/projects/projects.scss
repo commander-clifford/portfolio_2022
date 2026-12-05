@@ -40,3 +40,10 @@
   }
 
 }
+.directory-controls{margin:0 0 3rem;padding:2rem;background:#fff;border:1px solid var(--portfolio-line);border-radius:1rem}
+.directory-controls label{display:block;font-size:1.3rem;text-transform:uppercase;font-weight:750;letter-spacing:.08em;margin-bottom:.6rem}
+.directory-controls input{width:100%;max-width:48rem;padding:1.1rem 1.4rem;border:1px solid #bcb1af;border-radius:.7rem;background:#fff;color:#251f20;font:inherit}
+.directory-filters{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.directory-filters button{padding:.75rem 1.2rem;border:1px solid #bcb1af;border-radius:10rem;background:#fff;color:#504546;font-size:1.4rem;cursor:pointer}
+.directory-filters button[aria-pressed=true]{background:var(--portfolio-red);color:white;border-color:var(--portfolio-red)}
+.directory-count{margin:1rem 0 0;font-size:1.4rem}

@@ -1,82 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import './resume.scss';
-import { fetchContentfulEntries, fetchContentfulAsset } from '../../services/contentfulAPI';
-import ResumeItem from './resume-item';
+import { careerResume } from '../../content/careerResume';
 
-const Resume = (props) => {
-
-  const [resumeData, setResumeData] = useState([]);
-  const [educationData, setEducationData] = useState([]);
-  const [resumePdfData, setResumePdfData] = useState([]);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-
-  const buttonData = {
-    classNames: 'btn btn-lg',  // replace with your custom class name
-    link: resumePdfData?.fields?.file?.url,  // replace with your custom link
-    copy: 'Download',  // replace with your button text
-  };
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-
-        const positionsResponse = await fetchContentfulEntries('positions', 'fields.startDate');
-        setResumeData(positionsResponse.items);
-  
-        const educationResponse = await fetchContentfulEntries('education', 'fields.startDate');
-        setEducationData(educationResponse.items);
-  
-        const assetResponse = await fetchContentfulAsset('NC86MeyVtmEq2sQkgQTlc');
-        setResumePdfData(assetResponse);
-
-        setIsLoaded(true);
-
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-  
-    fetchData();
-  }, []);
-  
-
-  useEffect(() => {
-    if (isLoaded) {
-
-    }
-  }, [isLoaded]);
-  
-  return (
-    <article className="resume">
-
-      <section className="container d-flex align-items-end justify-content-end">
-        <a className='btn btn-secondary btn-md' href={resumePdfData?.fields?.file?.url} target="_blank" rel="noreferrer" role="button">
-          Download resume&nbsp;<span className="material-symbols-outlined">download</span>
-        </a>
+const Resume = () => (
+  <article className="resume" data-transition-ready="true" aria-busy="false">
+    <section className="container">
+      <h1 className="w-border">Professional Experience</h1>
+      <h2>{careerResume.headline}</h2>
+      <p>{careerResume.summary}</p>
+      <a className="btn btn-secondary btn-md" href={process.env.PUBLIC_URL + "/Clifford_Nelson_Resume.pdf"} download>Download resume (PDF)</a>
+    </section>
+    <section className="container">
+      <h2 className="w-border">Core capabilities</h2>
+      {careerResume.skills.map(skill => <p key={skill}>{skill}</p>)}
+    </section>
+    {careerResume.roles.map(role => (
+      <section key={role.employer} className="resume-item container art__stagger-in">
+        <div className="resume-item__headline-block">
+          <h2 className="headline">{role.title}</h2>
+          <p><i>{role.employer}</i></p>
+        </div>
+        <ul className="resume-item__description">{role.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
       </section>
-
-      <section className="container">
-        <h1 className='w-border'>Professional Experience</h1>
-      </section>
-
-      {resumeData.map((item,i) =>
-        <ResumeItem key={i} item={item.fields} />
-      ).reverse()}
-
-      <section className="container">
-        <h1 className='w-border'>Education</h1>
-      </section>
-
-      {educationData.map((item,i) =>
-        <ResumeItem key={i} item={item.fields} />
-      )}
-
-    </article>
-  );
-
-};
-
+    ))}
+    <section className="container"><h2 className="w-border">Earlier experience</h2><p>{careerResume.earlier}</p></section>
+    <section className="container"><h2 className="w-border">Education</h2><h3>{careerResume.education[0]}</h3><p style={{whiteSpace:'pre-line'}}>{careerResume.education[1]}</p></section>
+  </article>
+);
 export default Resume;

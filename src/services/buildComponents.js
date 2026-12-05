@@ -10,7 +10,7 @@ import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 
 export const buildComponents = (pageData) => {
 
-  return pageData.fields?.sections.map((section, i) => {
+  return (pageData?.fields?.sections || []).map((section, i) => {
 
     const componentType = section?.sys?.contentType?.sys?.id;
 
@@ -23,8 +23,8 @@ export const buildComponents = (pageData) => {
     // COVER COMPONENT
     if (componentType === "cover") {
       return (
-        <section className='container'>
-          <Cover key={i} data={section} />
+        <section className='container art__stagger-in' key={section.sys?.id || i}>
+          <Cover data={section} />
         </section>
       );
     } 
@@ -32,10 +32,10 @@ export const buildComponents = (pageData) => {
     // BAND COMPONENT 
     else if (componentType === "band") {
       return (
-        <section className='container'>
+        <section className='container art__stagger-in' key={section.sys?.id || i}>
 
           <Band key={i} data={section?.fields}>
-            {section?.fields?.sections.map((item, j) => {
+            {section?.fields?.sections?.map((item, j) => {
 
               const componentType = item?.sys?.contentType?.sys?.id;
 
@@ -85,7 +85,7 @@ export const buildComponents = (pageData) => {
     // ERROR - NO COMPONENT MATCH
     else {
       return (
-        <p>{componentType} did not load</p>
+        <p key={section?.sys?.id || i}>{componentType} did not load</p>
       );
     }
   });

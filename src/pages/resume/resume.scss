@@ -112,3 +112,18 @@
     }
   }
 }
+.resume{padding:3rem 0 7rem;font-family:Arial,sans-serif;color:#211b1c}
+.resume>.container{max-width:1020px}
+.resume>section:first-child{background:#251e20;color:#faf3ed;border-radius:1.4rem;padding:clamp(2.5rem,5vw,5rem)}
+.resume>section:first-child h1{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.06em;font-size:clamp(4rem,6vw,6.5rem);line-height:1;color:white;margin:0 0 1.7rem}
+.resume>section:first-child h2{font-family:Arial,sans-serif;font-size:2rem;font-weight:700;color:#ffbbc7;margin:1rem 0}.resume>section:first-child p{font-size:1.8rem;color:#eadcdf;max-width:72ch}
+.resume>section:first-child .btn{background:#b4162b;border-color:#b4162b;color:white;font-size:1.5rem;padding:1.3rem 2rem;border-radius:.7rem;font-weight:700}
+.resume>section:first-child .btn:focus-visible{outline:3px solid white;outline-offset:4px}
+.resume .resume-item{margin-block:2.5rem;background:white;border:1px solid #ded5ce;border-left:4px solid #b4162b;border-radius:.7rem;padding:2rem 2.3rem}
+.resume .resume-item__headline-block{border:0;padding:0;margin:0 0 1.2rem}
+.resume .resume-item__headline-block h2{font-family:Arial,sans-serif;font-size:clamp(2.2rem,3vw,3rem);font-weight:800;line-height:1.15;color:#241b1e;letter-spacing:-.035em}
+.resume .resume-item__headline-block p{font-size:1.55rem;font-weight:650;color:#93162a;margin-top:.45rem}
+.resume .resume-item__description{font-size:1.65rem;line-height:1.6;color:#382e30;padding-left:2rem;margin:0}
+.resume h2.w-border{font-family:Arial,sans-serif;font-size:2.6rem;font-weight:800;letter-spacing:-.035em;color:#a3182d;margin:4rem 0 1rem}
+.resume>section:not(:first-child)>p{font-size:1.65rem;line-height:1.65}
+@media(max-width:700px){.resume>.container{width:calc(100% - 2.6rem)}}
