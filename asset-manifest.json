@@ -1,15 +1,16 @@
 {
   "files": {
-    "main.css": "/portfolio_2022/static/css/main.00c7c120.css",
-    "main.js": "/portfolio_2022/static/js/main.77226225.js",
-    "static/js/787.031703b3.chunk.js": "/portfolio_2022/static/js/787.031703b3.chunk.js",
-    "index.html": "/portfolio_2022/index.html",
-    "main.00c7c120.css.map": "/portfolio_2022/static/css/main.00c7c120.css.map",
-    "main.77226225.js.map": "/portfolio_2022/static/js/main.77226225.js.map",
-    "787.031703b3.chunk.js.map": "/portfolio_2022/static/js/787.031703b3.chunk.js.map"
+    "main.css": "/portfolio_2022/static/css/main.3bec1b98.css",
+    "main.js": "/portfolio_2022/static/js/main.53860d4d.js",
+    "static/js/154.b07dd8cf.chunk.js": "/portfolio_2022/static/js/154.b07dd8cf.chunk.js",
+    "static/media/brd.eot": "/portfolio_2022/static/media/brd.691854b4b9030e7a5cab.eot",
+    "static/media/brd.ttf": "/portfolio_2022/static/media/brd.5818b160a4afa6239448.ttf",
+    "static/media/brd.woff": "/portfolio_2022/static/media/brd.9142b9d08644b2ca4740.woff",
+    "static/media/brd.svg": "/portfolio_2022/static/media/brd.04c373e6365ae18443b3.svg",
+    "index.html": "/portfolio_2022/index.html"
   },
   "entrypoints": [
-    "static/css/main.00c7c120.css",
-    "static/js/main.77226225.js"
+    "static/css/main.3bec1b98.css",
+    "static/js/main.53860d4d.js"
   ]
 }
